@@ -15,17 +15,6 @@ views:
     table_name: WC_FIXTURES
 
     dimensions:
-      went_to_extra_time:
-        sql: '"ET_HOME" IS NOT NULL OR "ET_AWAY" IS NOT NULL'
-        description: Whether the match went to extra time
-        hidden: true
-
-      went_to_penalties:
-        sql: ${coco_demo__world_cup_sv__wc_fixtures.pen_home} IS NOT NULL OR
-          ${coco_demo__world_cup_sv__wc_fixtures.pen_away} IS NOT NULL
-        description: Whether the match was decided by a penalty shootout
-        hidden: true
-
       away_team_name:
         sql: '"AWAY_TEAM"'
         description: Name of the away team
@@ -99,6 +88,17 @@ views:
         sql: '"VENUE_NAME"'
         description: Name of the stadium
         synonyms: [ ground, stadium ]
+
+      went_to_extra_time:
+        sql: '"ET_HOME" IS NOT NULL OR "ET_AWAY" IS NOT NULL'
+        description: Whether the match went to extra time
+        hidden: true
+
+      went_to_penalties:
+        sql: ${coco_demo__world_cup_sv__wc_fixtures.pen_home} IS NOT NULL OR
+          ${coco_demo__world_cup_sv__wc_fixtures.pen_away} IS NOT NULL
+        description: Whether the match was decided by a penalty shootout
+        hidden: true
 
     measures:
       average_goals_per_match:
@@ -298,16 +298,6 @@ views:
     table_name: WC_PLAYER_STATS
 
     dimensions:
-      is_captain:
-        sql: '"GAMES_CAPTAIN" = TRUE'
-        description: Whether the player was team captain
-        hidden: true
-
-      is_substitute:
-        sql: '"GAMES_SUBSTITUTE" = TRUE'
-        description: Whether the player came on as a substitute
-        hidden: true
-
       cards_red:
         sql: '"CARDS_RED"'
         description: Red cards received
@@ -392,7 +382,7 @@ views:
 
       shots_on_target_rate:
         sql: "CASE WHEN ${coco_demo__world_cup_sv__wc_player_stats.shots_total} > 0 THEN
-          ${coco_demo__world_cup_sv__wc_player_stats.shots_on} :: FLOAT /
+          (${coco_demo__world_cup_sv__wc_player_stats.shots_on} :: FLOAT) /
           ${coco_demo__world_cup_sv__wc_player_stats.shots_total} ELSE NULL END"
         description: Percentage of shots on target
         synonyms: [ shot accuracy ]
@@ -408,6 +398,16 @@ views:
       team_name:
         sql: '"TEAM_NAME"'
         description: Name of the player national team
+
+      is_captain:
+        sql: '"GAMES_CAPTAIN" = TRUE'
+        description: Whether the player was team captain
+        hidden: true
+
+      is_substitute:
+        sql: '"GAMES_SUBSTITUTE" = TRUE'
+        description: Whether the player came on as a substitute
+        hidden: true
 
     measures:
       assists_total:
