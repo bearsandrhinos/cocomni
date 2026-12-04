@@ -89,9 +89,6 @@ views:
       max_cost:
         sql: MAX(${ecomm__sales__inventory_items.cost})
 
-      min_cost:
-        sql: MIN(${ecomm__sales__inventory_items.cost})
-
       total_cost:
         sql: SUM(${ecomm__sales__inventory_items.cost})
         description: Total cost of goods sold (COGS), representing the direct costs of
