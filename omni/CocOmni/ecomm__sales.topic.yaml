@@ -526,6 +526,12 @@ views:
           mapping and regional analysis.
         synonyms: [ geo longitude, lng, long ]
 
+      full_name:
+        sql: CONCAT(${ecomm__sales__users.first_name}, ' ',
+          ${ecomm__sales__users.last_name})
+        label: Full Name
+        format: ""
+
     measures:
       avg_customer_age:
         sql: AVG(${ecomm__sales__users.age})
