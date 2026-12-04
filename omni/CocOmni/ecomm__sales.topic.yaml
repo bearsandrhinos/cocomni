@@ -230,6 +230,15 @@ views:
       user_id:
         sql: '"USER_ID"'
 
+      sale_price_level_of_detail:
+        sql: ${ecomm__sales__order_items.sale_price}
+        label: Sale Price Level of Detail
+        description: The actual price the customer paid for this item, which may differ
+          from retail price due to discounts, promotions, or dynamic pricing.
+        level_of_detail:
+          aggregate_type: sum
+          fixed: [ ecomm__sales__order_items.status ]
+
     measures:
       average_sale_price:
         sql: AVG(${ecomm__sales__order_items.sale_price})
@@ -516,6 +525,12 @@ views:
         description: Geographic longitude coordinate of the customer location for
           mapping and regional analysis.
         synonyms: [ geo longitude, lng, long ]
+
+      full_name:
+        sql: CONCAT(${ecomm__sales__users.first_name}, ' ',
+          ${ecomm__sales__users.last_name})
+        label: Full Name
+        format: ""
 
     measures:
       avg_customer_age:
